@@ -34,6 +34,8 @@ def p_moyg(t, p_dc, fenetre=60):
     """
     fenetre en secondes
     """
+    t = np.asarray(t, dtype=float)
+    p_dc = np.asarray(p_dc, dtype=float)
     p = np.empty(len(t))
     for i in range(len(t)):
         dans_fenetre = t >= t[i] - fenetre
@@ -109,4 +111,4 @@ def pac(t, p_dc, method, **params):
     if len(t) != len(p_dc):
         raise ValueError("Les longueurs de t et de p_dc sont différentes")
     p_pile = METHODES[method](t=t, p_dc=p_dc, **params)
-    return cahier_des_charges(t, p_pile), p_dc - p_pile
+    return besoin_pile(t, p_pile), p_dc - p_pile
