@@ -85,6 +85,14 @@ Dimensionner la pile a combustible en fonction de p_tot, grace à la puissance m
 - besoin_pile(t, p_pile) qui renvoie un dictionnaire avec les besoins
 - pac(t, p_dc, method, **params) qui combine METHODES et besoin_pile et renvoie dictionnaire avec les besoins
 
+**Méthodes de fonctionnement de pile**   (pour l'approximation au premier ordre) : 
+- Puissance moyenne
+- Puissance moyenne glissante
+- Puissance nulle
+- Puissance passe bas
+- Puissance Fourier
+- Puissance pente limitée
+
 ### dimensionnement_batterie.py
 Dimensionner la batterie en fonction de la puissance qui lui est demandée (tableau t et tableau p_batterie) selon la capacité utile, la capacité nominale, la puissance maximale de charge et de décharge, le C-rate en charge et en décharge. Il faut avoir déjà choisi la méthode de fonctionnement de la pile. \
 **Objectif** : Dimensionner la batterie \
@@ -104,11 +112,28 @@ Permet d'adapter les fonctions principales au format demandé par la fonction in
 
 ### sorties.py
 Renvoie les grandeurs nécessaires pour les autres simulations. 
+**Comment utiliser main ?**
+Mettre en argument des dictionnaires geo, prop et un profile de vitesse (t,v)
+Renvoie les grandeurs : 
+- "p_moy [W]" donne la puissance moyenne consommée par l'ensemble du bateau
+- "Pile_max [W]" donne la puissance maximale nécessaire pour la pile
+- "Batterie [Wh]" donne l'énergie dans la batterie avec E_reserve = 10% de E_u
+- "E_tot_pile [J]" donne l'énergie totale fournie par la pile
+- "Masse d'hydrogène consommée (kg)" donne le profil_depuis_puissance(t, p_pile, max(p_pile))[-1], # Code de Timothée
+- "Puissance moyenne moteur si diesel [kW]" donne la puissance demandée à l'ensemble du moteur en kW par le mouvement du bateau
+
+### consommation.py
+Permet d'obtenir à partir de (t, p_pile) la consommation d'hydrogène à partir d'une étude générale des piles à combustibles (Timothée et Pedro). \
+**Fonctions** : profil_depuis_puissance(t_s, P_W, P_nom_W)
 
 ### Vitesses/generateur_profil.py
 Permet de créer à la main des profils de vitesse avec du bruit, renvoyés au format .csv. Fait par IA. 
 
 # A faire :  
-- Détailler les différentes méthodes de Boatprop
-- Prise en compte de p_aux dans chaine_puissance.py (notamment par rapport à la conservation de l'hydrogène)
+
 - Implémenter les méthodes manquantes de dimensionnement_pile.py
+- Ajouter le bateau Mariner
+- Détailler les différentes méthodes de Boatprop et la documentation de Boatgeo détaillée
+- Prise en compte de p_aux dans chaine_puissance.py (fonction d'approximation qui dépend du type de bateau et un refroidissement del a pac qui parce avec 5% de la motorisation)
+- Mettre en place la consommation d'hydrogène en sortie de simulation
+- Catégories bateaux : Ferry, Cargo, Tanker, Pèche, Plaisance

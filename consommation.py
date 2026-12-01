@@ -49,9 +49,3 @@ if __name__ == "__main__":
     print("masse H2 sur 100 s :", round(profil_depuis_puissance(t, Pt, 80e3)[2] * 1e3, 2), "g")
     print("eta  :", np.round(eta_sys(P, 80e3), 3))
     print("mdot/mdot_max :", np.round(debit_h2(P, 80e3) / debit_h2_max(80e3), 3))
-
-
-# =================================================================
-# Etude de la consommation diesel
-# =================================================================
-

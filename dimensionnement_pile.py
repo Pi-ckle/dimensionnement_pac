@@ -43,6 +43,8 @@ def p_moyg(t, p_dc, fenetre=60):
         p[i] = p_dc[dans_fenetre].mean()
     return np.clip(p, 0.0, None)
 
+def p_nulle(t, p_dc):
+    return np.zeros_like(len(t))
 
 def p_pb(t, p_dc, tau=60):
     """Filtre passe-bas du 1er ordre, constante de temps tau en s."""
