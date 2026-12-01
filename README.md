@@ -93,8 +93,8 @@ Dimensionner la batterie en fonction de la puissance qui lui est demandée (tabl
 
 ## Scripts annexes :
 ### bateaux_test.py
-Permet d'btenir les paramètres geo et prop, ainsi que le nom et le type de bateau, à partir d'un fichier csv avec des bateaux. Fait par IA. 
-**Fonctions** : charger_bateau(chemin) renvoie un dictionnaire avec le nom de chaque bateau, qui a pour valeurs type, geo, prop, remarque
+Permet d'btenir les paramètres geo et prop, ainsi que le nom et le type de bateau, à partir d'un fichier csv avec des bateaux. Fait par IA. \
+**Fonctions** : charger_bateau(chemin) renvoie un dictionnaire avec le nom de chaque bateau, qui a pour valeurs type, geo, prop, remarque.
 
 ### interface_v3.py
 Mise en place d'une fonction lancer(paramètres) qui permet de lancer la simulation. Fait par IA. 
@@ -106,7 +106,7 @@ Permet d'adapter les fonctions principales au format demandé par la fonction in
 Renvoie les grandeurs nécessaires pour les autres simulations. 
 
 ### Vitesses/generateur_profil.py
-Permet de créer à la main des profils de vitesse avec du bruit, renvoyés au format .csv. 
+Permet de créer à la main des profils de vitesse avec du bruit, renvoyés au format .csv. Fait par IA. 
 
 # A faire :  
 - Détailler les différentes méthodes de Boatprop
