@@ -3,15 +3,36 @@
 ## Scripts principaux : 
 
 ### resistance_geo.py
-Création d'une classe Boatgeo qui permet la mise en place d'un calcul de la resistance du bateau \
+Création d'une classe Boatgeo qui permet la mise en place d'un calcul de la resistance du bateau et d'une classe Appendage qui prend en compte la resistance de l'appendice de la coque (safran, quille de roulis, etc.)\
 **Objectif** Calculer la puissance pour déplacer le bateau en fonction de sa vitesse (et reciproquement) \
 **Paramètres** : Vitesse ou puissance, Géométrie du bateau :
 
 |  Paramètre | Signification| Valeur défaut |
 | --- | --- | --- |
-| Valeur A | Valeur B | Valeur C |
-| Donnée 1 | Donnée 2 | Donnée 3 |
- 
+| L | Longueur à la flotaison (m) | NECESSAIRE |
+| B | Largeur à la flotaison (m) | NECESSAIRE  |
+| T_A | Tirant d'eau arrière (m) | NECESSAIRE |
+| T_B | Tirant d'eau avan (m) | NECESSAIRE |
+| volume | Volume de carène (m3) | NECESSAIRE |
+| lcb | Centre de carène, en % de L, positif  vers l'avant (%)| NECESSAIRE |
+| C_M | Cefficient de maître-couple | None (calculé) |
+| C_WP | Coefficient de flotaison | None (calculé) |
+| A_BT | Aire du bulbe à l'étrave (m2)(0 si aucun)  | 0 |
+| h_B | Hauteur du centre du bulbe au-dessus de la quille (m)(0 si aucun) | 0 |
+| A_T | Aire immergée du tableau arrière à l'arrêt  (m2)(0 si aucun)| 0 |
+| C_stern | Forme de l'arrière  (-25 pram, -10 en V, 0 normal, +10 en U)| 0 |
+| S | Surface mouillée (m2) | None (calculé) |
+| i_e | Demi-angle d'entrée (°) | None (calculé) |
+| appendages | Liste d'appendages (objets de type Appendage) | None |
+| d_thruster | Diamètre du tunnel de propulseur d'étrave  (m)(0 si aucun)| 0 |
+| C_BTO | Coefficient du tunnel d'étrave | 0.003 |
+| k_S | Rugosité de la coque (m) (150 µm est inclus dans C_A) | 150e-6 |
+| rho | Masse volumique (kg/m3) de l'eau | 1025.0 |
+| nu | Viscosité cinématique (m²/s) de l'eau | 1.1883e-6 |
+| g | Pesanteur  (m/s2)| 9.81 |
+| method | Méthode de calcul utilisée ("1982" ou "1984") | "1982" |
+
+
 **Méthode** : Mise en place des formules de resistance de Holtrop & Mennen (1982) et la révision de Holtrop en 1984 pour des nombres de Froude élevés. Prise en compte des appendages du bateau
 
 
@@ -22,8 +43,31 @@ Création d'une classe Boatprop qui permet de calculer les rendemments des compo
 
 |  Paramètre | Signification| Valeur défaut |
 | --- | --- | --- |
-| Valeur A | Valeur B | Valeur C |
-| Donnée 1 | Donnée 2 | Donnée 3 |
+|
+| n_helices | Nombre d'hélices (i.e., nombre de moteurs) | 1 |
+| w | Sillage | None (calculé) |
+| t | Succion | None (calculé) |
+| eta_0 | Rendement de l'hélice en eau libre | 0.6 |
+| C_P | Coefficient prismatique  de l'hélice| None (Boatgeo) |
+| lcb | Centre de carène, % de L vers l'avant  du milieu (%)| None (Boatgeo) |
+| AE_A0 | Fraction de surface développée  par l'hélice| 0.55 |
+| p/D | Rapport pas / diamètre de l'hélice| 1.0 |
+| eta_R | Rendement relatif de rotation de l'hélice| None (calculé) |
+| eta_pal | Paliers, presse-étoupe  de la ligne d'arbre| 0.98 |
+| eta_red | Rendement d'un étage de réduction | 0.975 |
+| n_red | Nombre d'étage (0 si entraînement direct) | 0 |
+| P_n | Puissance mécanique nominale du moteur (W) | NECESSAIRE |
+| eta_n | Rendement nominal | 0.9 |
+| part_joule | Part des pertes nominales due à l'effet joule dans le cuivre| 0.5 |
+| alpha | Exposant des pertes fer et mécaniques | 1.5 |
+| c | Couple hélice au régime nominal / couple nominal | 1.0 |
+| eta_ond| Rendement nominal de l'onduleur | 0.97 |
+| p0 | Consommation à vide  de l'onduleur/ P_el nominal | 0.005 |
+| beta | Part linéaire des pertes de l'onduleur | 0.5 |
+
+
+
+
 
 **Méthode** :
 
