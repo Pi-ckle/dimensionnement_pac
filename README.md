@@ -43,7 +43,6 @@ Création d'une classe Boatprop qui permet de calculer les rendemments des compo
 
 |  Paramètre | Signification| Valeur défaut |
 | --- | --- | --- |
-|
 | n_helices | Nombre d'hélices (i.e., nombre de moteurs) | 1 |
 | w | Sillage | None (calculé) |
 | t | Succion | None (calculé) |
