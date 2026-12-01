@@ -57,7 +57,7 @@ BATEAUX_TYPES = {nom: {**geo, **prop} for nom, (geo, prop) in BATEAUX.items()}
 # ═══ Page 2 : méthodes de dimensionnement_pile ═════════════════════════════════
 # Sans « fourier » (pas encore écrite) ni « pente limitee » (demande la pile choisie).
 # Leurs arguments par défaut (fenetre, tau) deviennent des champs.
-METHODES_PILE = {nom: f for nom, f in METHODES.items() if nom not in ("Fourier", "Pente limitee")}
+METHODES_PILE = {nom: f for nom, f in METHODES.items()}
 
 
 # ═══ Adaptateurs ═══════════════════════════════════════════════════════════════

@@ -172,6 +172,9 @@ class Boatprop:
             "surcharge": x > 1,  # True : moteur au-delà de son point nominal
         }
 
+    def p_moteur_diesel(self, P_E):
+        return self.summary(P_E)["P_B"]
+
     def p_dc(self, P_E):
         """Puissance demandée au bus continu [W] pour une puissance effective P_E [W]."""
         return self.summary(P_E)["P_DC"]
