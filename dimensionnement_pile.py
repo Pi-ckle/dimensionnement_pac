@@ -92,7 +92,7 @@ def besoin_pile(t, p_pile):
 
 
 # =================================================================
-# SIMULATION
+# SIMULATION (Fonction pas utilisée dans main, mais utile si besoin)
 # =================================================================
 
 def pac(t, p_dc, method, **params):
@@ -103,12 +103,9 @@ def pac(t, p_dc, method, **params):
     POUR LA MOYENNE GLISSANTE : t, p_dc, fenetre
     POUR LA METHODE PASSE-BAS : t, p_dc, tau
     """
-    if method == "pente limitee": # LIGNE TEMPORAIRE
-        raise NotImplementedError
-
     if method not in METHODES:
         raise ValueError(f"Méthode inconnue : {method}. Choix possibles : {list(METHODES)}")
     if len(t) != len(p_dc):
         raise ValueError("Les longueurs de t et de p_dc sont différentes")
     p_pile = METHODES[method](t=t, p_dc=p_dc, **params)
-    return besoin_pile(t, p_pile), p_dc - p_pile
+    return besoin_pile(t, p_pile)

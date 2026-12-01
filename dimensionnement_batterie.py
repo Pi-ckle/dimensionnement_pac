@@ -44,7 +44,7 @@ def p_max_decharge(p_batterie):
 def p_max_charge(p_batterie):
     return max(0.0, -min(p_batterie))
 
-def batterie(t, p_batterie, E_res, mu_c=1, mu_d=1, SoC_min=0.15, SoC_max=0.85, SoH_FdV=0.8, **params_methode):
+def batterie(t, p_batterie, E_res, mu_c=1, mu_d=1, SoC_min=0.15, SoC_max=0.85, SoH_FdV=0.8):
 
     """
     E_res doit être donné en Wh

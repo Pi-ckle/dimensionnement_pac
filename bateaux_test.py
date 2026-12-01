@@ -117,6 +117,11 @@ def charger_bateaux(chemin=FICHIER):
     return fiches
 
 
+
+# =================================================================
+# Exemple d'utilisation
+# =================================================================
+
 FICHES = charger_bateaux()
 BATEAUX = {nom: (f["geo"], f["prop"]) for nom, f in FICHES.items()}
 TYPES = {nom: f["type"] for nom, f in FICHES.items()}

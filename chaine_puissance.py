@@ -1,5 +1,5 @@
 import numpy as np
-from resistance_geo import Boatgeo, Appendage
+from resistance_geo import Boatgeo
 from resistance_prop import Boatprop
 from bateaux_test import BATEAUX
 

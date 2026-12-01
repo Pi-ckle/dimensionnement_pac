@@ -128,5 +128,5 @@ if __name__ == "__main__":
         evaluer_batterie=evaluer_batterie,
         piles=DOSSIER / "piles.csv",
         batteries=DOSSIER / "batteries.csv",
-        profil=None,   # ou DOSSIER / "profil_vitesse_aleatoire.csv" pour le charger au démarrage
+        profil=DOSSIER / "Vitesses/profil_vitesse_aleatoire.csv",   # ou DOSSIER / "profil_vitesse_aleatoire.csv" pour le charger au démarrage
     )
