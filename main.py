@@ -18,6 +18,7 @@ from chaine_puissance import puissance_tot
 from dimensionnement_batterie import batterie, decharge
 from dimensionnement_pile import METHODES, besoin_pile
 from interface_v3 import lancer
+from consommation import hydrogene
 
 DOSSIER = Path(__file__).resolve().parent
 
@@ -55,7 +56,6 @@ PROP = {
 BATEAUX_TYPES = {nom: {**geo, **prop} for nom, (geo, prop) in BATEAUX.items()}
 
 # ═══ Page 2 : méthodes de dimensionnement_pile ═════════════════════════════════
-# Sans « fourier » (pas encore écrite) ni « pente limitee » (demande la pile choisie).
 # Leurs arguments par défaut (fenetre, tau) deviennent des champs.
 METHODES_PILE = {nom: f for nom, f in METHODES.items()}
 
@@ -114,6 +114,9 @@ def evaluer_batterie(bat, b):
     return {"E_nom [kWh]": E, "P_max_d [kW]": E * bat["C_dech"], "P_max_c [kW]": E * bat["C_ch"],
             "N": N, "critère": critere, "masse pack [kg]": N * bat["masse_kg"]}
 
+def hydrogene_pile(t, P_pile, pile):
+    """consommation.hydrogene sur la puissance réelle de la pile ; P_nom = puissance du pack."""
+    return hydrogene(t, P_pile, pile["P max [kW]"] * 1e3)[2]   # masse totale [kg]
 
 if __name__ == "__main__":
     lancer(
@@ -126,6 +129,7 @@ if __name__ == "__main__":
         evaluer_pile=evaluer_pile,
         simulation_batterie=simulation_batterie,
         evaluer_batterie=evaluer_batterie,
+        hydrogene=hydrogene_pile,
         piles=DOSSIER / "piles.csv",
         batteries=DOSSIER / "batteries.csv",
         profil=DOSSIER / "Vitesses/profil_vitesse_aleatoire.csv",   # ou DOSSIER / "profil_vitesse_aleatoire.csv" pour le charger au démarrage

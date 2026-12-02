@@ -10,7 +10,7 @@ Cinq étapes (bouton en haut à droite : étape suivante ; les étapes faites re
   2. méthode de la pile ; la courbe de la pile se met à jour             -> methodes_pile, besoins_pile
   3. choix de la pile sur un graphique                                    -> evaluer_pile
   4. choix de la batterie sur un graphique                                -> simulation_batterie, evaluer_batterie
-  5. bilan : pile, batterie, masse de l'ensemble, courbes du cycle        -> resume
+  5. bilan : pile, batterie, ensemble (masse, H2), courbes du cycle      -> hydrogene, resume
 
 Signatures attendues (t [s], V [m/s], puissances en W, tableaux numpy de même taille) :
   simulation_puissance(p, t, V)        -> P(t) demandée au bus ; p : valeurs des champs de l'étape 1
@@ -22,8 +22,10 @@ Signatures attendues (t [s], V [m/s], puissances en W, tableaux numpy de même t
                                        -> (besoins_bat, P_pile, P_bat, E) ; P_bat > 0 en décharge,
                                           E [kWh] : énergie déchargée cumulée
   evaluer_batterie(bat, besoins_bat)   -> {colonne: valeur} du pack
+  hydrogene(t, P_pile, pile)           -> masse de H2 consommée sur le cycle [kg] ; P_pile : puissance réelle
+                                          de la pile (vue du bus), pile : ligne choisie (catalogue + pack)
   resume(r, pile, bat)                 -> texte du bilan ; r : dictionnaire de tous les résultats
-evaluer_pile, evaluer_batterie et resume sont facultatifs. « ... » : les arguments à valeur par défaut
+evaluer_pile, evaluer_batterie, hydrogene et resume sont facultatifs. « ... » : les arguments à valeur par défaut
 numérique (ex. fenetre=60) deviennent des champs ; la docstring de la fonction s'affiche au-dessus.
 
 Graphiques des étapes 3 et 4 : chaque pile (batterie) du catalogue est placée aux valeurs de son
@@ -61,7 +63,7 @@ COLONNES_BATTERIES = {"modele": "Modèle", "constructeur": "Constructeur", "chim
 
 def lancer(parametres, simulation_puissance, methodes_pile, besoins_pile, simulation_batterie,
            piles="piles.csv", batteries="batteries.csv", evaluer_pile=None, evaluer_batterie=None,
-           resume=None, bateaux=None, categories=None, colonnes_piles=COLONNES_PILES,
+           hydrogene=None, resume=None, bateaux=None, categories=None, colonnes_piles=COLONNES_PILES,
            colonnes_batteries=COLONNES_BATTERIES, profil=None, pas=1.0, port=8060):
     """Ouvre l'interface dans le navigateur, sur le premier port libre à partir de port.
 
@@ -511,7 +513,7 @@ class App:
                     "Énergie du cycle [kWh]": P.sum() * pas / 3.6e6, "Durée [min]": len(t) * pas / 60}),
             sec("Méthode de dimensionnement de la pile", "sep"),
             dcc.Dropdown(list(self.c.methodes_pile), self.methode(), id=champ("methode"), clearable=False,
-                         searchable=False),
+                         searchable=False, maxHeight=400),
             html.Div(self.vue_methode(self.methode()), id="methode-zone"),
             sec("Besoin de la pile", "sep"), html.Div(besoin, id="p2-besoins")])
         droite = html.Div([sec("Puissance demandée au bus et puissance de la pile"),
@@ -580,6 +582,7 @@ class App:
     def lancer4(self):
         r = self.r
         r["batterie"] = self.choisi("bat")
+        r["H2"] = self.c.hydrogene(r["t"], r["P_pile_reel"], r["pile"]) if self.c.hydrogene else None
         r["resume"] = self.c.resume(r, r["pile"], r["batterie"]) if self.c.resume else None
         return 5
 
@@ -713,8 +716,10 @@ class App:
         for s, ligne in (("pile", r["pile"]), ("bat", r["batterie"])):
             blocs += [sec(f"{self.choix[s][0].capitalize()} retenue", "sep" * bool(blocs)),
                       html.H3(ligne["modele"]), tuiles({c: ligne[c] for c in r[f"cols_{s}"]})]
-        blocs += [sec("Ensemble", "sep"), tuiles({"Masse pile + batterie [kg]": self.masse("pile", r["pile"]) +
-                                                  self.masse("bat", r["batterie"])})]
+        ensemble = {"Masse pile + batterie [kg]": self.masse("pile", r["pile"]) + self.masse("bat", r["batterie"])}
+        if r.get("H2") is not None:
+            ensemble["Hydrogène consommé [kg]"] = r["H2"]
+        blocs += [sec("Ensemble", "sep"), tuiles(ensemble)]
         if r.get("resume"):
             blocs.append(html.Pre(r["resume"], className="resume"))
         fig = courbes(r["t"], [("P [kW]", [(r["P"] / 1e3, "demande"), (r["P_pile_reel"] / 1e3, "pile"),

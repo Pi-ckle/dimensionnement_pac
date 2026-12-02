@@ -29,5 +29,5 @@ def puissance_tot_tab(geo, prop, V, p_aux=0):
     return np.array([boat.p_dc(boatgeo.P_E(v)) * 1.1 for v in V])
 
 if __name__=='__main__':
-    for nom, (geo, prop, V) in BATEAUX.items():
-        print(f"{nom} utilise {puissance_tot(geo, prop, V)/10**3:.2f}kW à 10 noeuds")
+    for nom, (geo, prop) in BATEAUX.items():
+        print(f"{nom} utilise {puissance_tot(geo, prop)/10**3:.2f}kW à 10 noeuds")

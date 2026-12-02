@@ -30,7 +30,7 @@ def debit_h2_max(P_nom, coef=COEF_ETA, pci=PCI_H2):
     return P_nom / (np.polyval(coef, 1.0) * pci)
 
 
-def profil_depuis_puissance(t_s, P_W, P_nom_W):
+def hydrogene(t_s, P_W, P_nom_W):
     """Renvoie eta(t), mdot(t) (kg/s) et la masse totale de H2 (kg), intégrale trapézoïdale."""
     t, P = np.asarray(t_s, float), np.asarray(P_W, float)
     eta, mdot = eta_sys(P, P_nom_W), debit_h2(P, P_nom_W)
@@ -46,6 +46,6 @@ if __name__ == "__main__":
     P = np.array([8e3, 20e3, 50e3, 79e3])
     print("mdot_max (80 kW) :", round(debit_h2_max(80e3) * 1e3, 3), "g/s")
     t = np.arange(0, 101.0); Pt = 80e3 * (0.2 + 0.6 * (t > 50))
-    print("masse H2 sur 100 s :", round(profil_depuis_puissance(t, Pt, 80e3)[2] * 1e3, 2), "g")
+    print("masse H2 sur 100 s :", round(hydrogene(t, Pt, 80e3)[2] * 1e3, 2), "g")
     print("eta  :", np.round(eta_sys(P, 80e3), 3))
     print("mdot/mdot_max :", np.round(debit_h2(P, 80e3) / debit_h2_max(80e3), 3))

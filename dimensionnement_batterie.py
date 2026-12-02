@@ -69,7 +69,7 @@ def batterie(t, p_batterie, E_res, mu_c=1, mu_d=1, SoC_min=0.15, SoC_max=0.85, S
     return {"E_u": E_u,
             "E_nom": E_nom,
             "P_max_d": P_max_d,
-            "C_d": P_max_d / E_nom,
+            "C_d": P_max_d / E_nom if E_nom > 0 else 0.0,
             "P_max_c": P_max_c,
-            "C_c": P_max_c/ E_nom,
+            "C_c": P_max_c/ E_nom if E_nom > 0 else 0.0, # Sinon division par zero lorsque la fenetre de moyenne est plus petite que le pas de temps
             }

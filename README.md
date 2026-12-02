@@ -124,16 +124,23 @@ Renvoie les grandeurs :
 
 ### consommation.py
 Permet d'obtenir à partir de (t, p_pile) la consommation d'hydrogène à partir d'une étude générale des piles à combustibles (Timothée et Pedro). \
-**Fonctions** : profil_depuis_puissance(t_s, P_W, P_nom_W)
+**Fonctions** : hydrogene(t_s, P_W, P_nom_W)
 
 ### Vitesses/generateur_profil.py
 Permet de créer à la main des profils de vitesse avec du bruit, renvoyés au format .csv. Fait par IA. 
 
 # A faire :  
 
-- Implémenter les méthodes manquantes de dimensionnement_pile.py
-- Ajouter le bateau Mariner
+- Comprendre les méthodes manquantes de dimensionnement_pile.py
 - Détailler les différentes méthodes de Boatprop et la documentation de Boatgeo détaillée
 - Prise en compte de p_aux dans chaine_puissance.py (fonction d'approximation qui dépend du type de bateau et un refroidissement del a pac qui parce avec 5% de la motorisation)
 - Mettre en place la consommation d'hydrogène en sortie de simulation
 - Catégories bateaux : Ferry, Cargo, Tanker, Pèche, Plaisance
+
+# Résultats : 
+Alba consomme sur un trajet d'une heure 1kg d'hydrogène
+Pont Aven dépense sur ce même trajet environ 45kg
+STI Comandante environ 31 kg sur ce même trajet 
+(Les puissances auxiliaires sont encores grossières)
+
+Pour le profil de vitesses de STI Comandante donné, on a 34,5 tonnes de H2
