@@ -6,11 +6,13 @@ Paramètres : Géométrie, propulsion, vitesses (csv)
 
 import csv
 from scipy.integrate import trapezoid
+# from resistance_prop import Boatprop
 from bateaux_test import charger_bateaux
 from dimensionnement_pile import p_moy, p_moyg
 from chaine_puissance import puissance_tot_tab, puissance_moteur_diesel_tab
 from dimensionnement_batterie import batterie
 from consommation import hydrogene
+from faisabilite_convergence import puissance_bateau_hydrogene_convergence
 
 def lire_profil(chemin):
     t, v = [], []
@@ -33,8 +35,10 @@ def main(geo, prop, t, v):
             "Pile_max [W]" : max(p_pile), # Puissance maximale nécessaire pour la pile
             "Batterie [Wh]" : batterie(t, p_bat, E_res=0)["E_u"] * 1.1, # Energie dans la batterie avec E_reserve = 10% de E_u
             "E_tot_pile [J]" : trapezoid(x=t, y=p_pile), # Energie totale fournie par la pile
+            # "Vitesse nominale moteur [rad/s]" : Boatprop(**prop).vitesse_nominale(),
             "Masse d'hydrogène consommée (kg)" : hydrogene(t, p_pile, max(p_pile))[-1], # Code de Timothée
-            "Puissance moyenne moteur si diesel [kW]" : p_moy(t, puissance_moteur_diesel_tab(geo, prop, v)) / 10**3 # Puissance demandée à l'ensemble du moteur
+            "Puissance moteur diesel [kW]" : max(puissance_moteur_diesel_tab(geo, prop, v)) / 10**3, # Puissance demandée à l'ensemble du moteur
+            "Puissance moteur hydrogène [kW]" : puissance_bateau_hydrogene_convergence(geo, prop, t, v) / 10**3, # Puissance après boucle de retroaction, PREMIERE APPROXIMATION
             }
 
 # EXEMPLE D'UTILISATION

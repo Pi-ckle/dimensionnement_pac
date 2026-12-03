@@ -11,6 +11,7 @@ Première approche simple :
 
 Unités SI : puissances en W.
 """
+import math
 
 class Boatprop:
     """Propulsion électrique : calcule P_DC [W] à partir de P_E [W]."""
@@ -124,6 +125,16 @@ class Boatprop:
             return 0.0, 0.0
         x = (P_B_moteur / (self.c * self.P_n)) ** (1 / 3)
         return x, self.c * x ** 2
+
+    def vitesse_nominale(self, D=None, K_Q=0.022, i=1.0, rho=1025.0):
+        """Vitesse angulaire nominale du moteur [rad/s], là où x = 1.
+        D : diamètre de l'hélice [m] ; K_Q : coefficient de couple (série B : 0,02 à 0,03) ;
+        i : rapport de réduction n_moteur / n_hélice (1 en entraînement direct)."""
+        if D is None:
+            assert "Rentrer une valeur pour D"
+        P_D = self.eta_S * self.c * self.P_n                                 # par hélice [W]
+        n_helice = (P_D / (2 * math.pi * rho * K_Q * D ** 5)) ** (1 / 3)     # [tr/s]
+        return 2 * math.pi * i * n_helice
 
     def pertes_moteur(self, x, q):
         """Pertes Joule (en q^2) + fer et méca (en x^alpha) [W]."""

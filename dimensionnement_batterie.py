@@ -19,7 +19,7 @@ import numpy as np
 # PROFILES EN ENERGIE DE LA BATTERIE (on a déjà celui en puissance)
 # =================================================================
 
-def decharge(t, p_batterie, decharge_initiale, mu_c, mu_d):
+def decharge(t, p_batterie, decharge_initiale, mu_c=1, mu_d=1):
     """Méthode des trapèzes. Renvoie la charge et la decharge en Wh !!!!"""
     decharge = [decharge_initiale]
     for i in range(len(t) - 1):
